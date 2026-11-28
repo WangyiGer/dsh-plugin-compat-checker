@@ -1,0 +1,4 @@
+- insert:
+    - id: compat-checker
+      name: '@local/dsh-compat-checker'
+      config: {}

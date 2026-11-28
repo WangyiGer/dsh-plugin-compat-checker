@@ -1,0 +1,4 @@
+{
+  "meta.title": "Compatibility Checker",
+  "meta.description": "Pre-update compatibility checks for DSH plugins: version conflicts, peer dependencies, cycles, service clashes and breaking API changes. Run before updating DSH or plugins."
+}
