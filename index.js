@@ -1,6 +1,7 @@
 import { defineTool } from '@deepseek-ai/dsh-tools';
 import fs from 'node:fs';
 import path from 'node:path';
+import os from 'node:os';
 import { fileURLToPath } from 'node:url';
 import { createRequire } from 'node:module';
 import semver from 'semver';
@@ -20,9 +21,10 @@ function findProfileNodeModules() {
   } catch {}
   let dir = path.dirname(fileURLToPath(import.meta.url));
   for (let i = 0; i < 7; i++) { candidates.add(path.join(dir, 'node_modules')); dir = path.dirname(dir); }
-  // 该机器已核实的 profile 路径作为兜底
-  candidates.add('C:/Users/WYG/.dsh/profiles/desktop/node_modules');
-  candidates.add('C:/Users/WYG/.dsh/profiles/web/node_modules');
+  // 默认 profile 路径兜底（跨用户可移植）
+  const home = os.homedir();
+  candidates.add(path.join(home, '.dsh', 'profiles', 'desktop', 'node_modules'));
+  candidates.add(path.join(home, '.dsh', 'profiles', 'web', 'node_modules'));
 
   let best = null, bestCount = -1;
   for (const c of candidates) {
@@ -200,7 +202,7 @@ export async function apply(ctx, config = {}) {
   const extraDirs = Array.isArray(config.pluginDirs) ? config.pluginDirs : [];
 
   const run = (args) => {
-    const profileNm = findProfileNodeModules() || 'C:/Users/WYG/.dsh/profiles/desktop/node_modules';
+    const profileNm = findProfileNodeModules() || path.join(os.homedir(), '.dsh', 'profiles', 'desktop', 'node_modules');
     const dirs = [profileNm, ...extraDirs, ...(args.pluginDir ? [args.pluginDir] : [])];
     const installed = mergedInstalled(profileNm);
     const plugins = dshPlugins(dirs);
