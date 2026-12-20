@@ -2,7 +2,17 @@
   "name": "@local/dsh-compat-checker",
   "version": "0.1.0",
   "private": true,
+  "description": "DSH plugin compatibility pre-checker: static peer dependency and engine range checks.",
+  "license": "MIT",
   "type": "module",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/WangyiGer/dsh-plugin-compat-checker.git"
+  },
+  "homepage": "https://github.com/WangyiGer/dsh-plugin-compat-checker#readme",
+  "bugs": {
+    "url": "https://github.com/WangyiGer/dsh-plugin-compat-checker/issues"
+  },
   "exports": {
     ".": "./index.js",
     "./locale/*.json": "./locale/*.json",
